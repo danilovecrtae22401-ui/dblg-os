@@ -22,7 +22,9 @@ jobs:
             [ -d config/bootloaders ] || cp -r /usr/share/live/build/bootloaders config/bootloaders
             rsvg-convert -w 640 -h 480 config/includes.chroot/usr/share/dblg/grub-bg.svg -o config/bootloaders/isolinux/splash.png || true
             rsvg-convert -w 1920 -h 1080 config/includes.chroot/usr/share/dblg/grub-bg.svg -o config/bootloaders/grub-pc/splash.png || true
-            lb config
+            chmod -R +x auto config/hooks/live config/includes.chroot/usr/local/bin config/includes.chroot/opt/dblg tools build.sh
+            sh auto/config
+            grep -E "LB_DISTRIBUTION=|LB_ARCHIVE_AREAS=" config/bootstrap || true
             lb build
             mv *.iso dblg-os-sherlockers-amd64.iso
             sha256sum dblg-os-sherlockers-amd64.iso > dblg-os-sherlockers-amd64.iso.sha256
