@@ -4,7 +4,9 @@ set -e
 S=/usr/share/dblg
 conv() { rsvg-convert -w "$3" -h "$4" "$1" -o "$2" 2>/dev/null || convert -background none -resize "${3}x${4}!" "$1" "$2"; }
 mkdir -p /usr/share/backgrounds/dblg
-conv $S/wallpaper-main.svg  /usr/share/backgrounds/dblg/wallpaper-main.png 1920 1080
+conv $S/wallpaper-main.svg  /usr/share/backgrounds/dblg/wallpaper-silhuetas.png 1920 1080
+cp /usr/share/backgrounds/dblg/wallpaper-silhuetas.png /usr/share/backgrounds/dblg/wallpaper-main.png
+if [ -f $S/wallpaper-foto.png ]; then cp $S/wallpaper-foto.png /usr/share/backgrounds/dblg/wallpaper-main.png; fi
 conv $S/wallpaper-osint.svg /usr/share/backgrounds/dblg/wallpaper-osint.png 1920 1080
 for l in D B L G; do conv $S/agente-$l.svg $S/agente-$l.png 520 660; done
 conv $S/logo-dblg.svg $S/logo-dblg.png 900 420
@@ -22,6 +24,7 @@ conv $S/scanline.svg  $P/scan.png 1920 6
 convert -size 160x160 xc:none -fill none -stroke '#00e5ff' -strokewidth 2 -draw 'circle 80,80 80,10' -draw 'circle 80,80 80,40' \
         -stroke '#b30000' -draw 'line 80,80 80,10' $P/radar.png
 # wallpapers para a pasta do usuário
+mkdir -p /etc/skel/dblg/wallpapers
 cp /usr/share/backgrounds/dblg/*.png /etc/skel/dblg/wallpapers/
 # ícone de apps
 mkdir -p /usr/share/pixmaps && cp $S/logo-dblg.png /usr/share/pixmaps/dblg.png
