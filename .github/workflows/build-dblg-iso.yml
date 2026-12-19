@@ -1,0 +1,37 @@
+name: Build DBLG OS ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liberar espaço no runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Compilar ISO (Debian 12 container privilegiado)
+        run: |
+          docker run --rm --privileged -v "$PWD":/work -w /work debian:bookworm bash -euxc '
+            apt-get update
+            apt-get install -y live-build xorriso squashfs-tools debootstrap python3 librsvg2-bin imagemagick sudo
+            python3 tools/gen_assets.py
+            [ -d config/bootloaders ] || cp -r /usr/share/live/build/bootloaders config/bootloaders
+            rsvg-convert -w 640 -h 480 config/includes.chroot/usr/share/dblg/grub-bg.svg -o config/bootloaders/isolinux/splash.png || true
+            rsvg-convert -w 1920 -h 1080 config/includes.chroot/usr/share/dblg/grub-bg.svg -o config/bootloaders/grub-pc/splash.png || true
+            lb config
+            lb build
+            mv *.iso dblg-os-sherlockers-amd64.iso
+            sha256sum dblg-os-sherlockers-amd64.iso > dblg-os-sherlockers-amd64.iso.sha256
+          '
+      - name: Upload ISO + SHA256
+        uses: actions/upload-artifact@v4
+        with:
+          name: dblg-os-sherlockers-amd64
+          path: |
+            dblg-os-sherlockers-amd64.iso
+            dblg-os-sherlockers-amd64.iso.sha256
+          retention-days: 14
