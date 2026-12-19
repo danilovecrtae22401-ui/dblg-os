@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
+<defs><filter id="g"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g transform="translate(450.0,120) scale(1.6)">
+ <ellipse cx="0" cy="22" rx="78" ry="12" fill="#0a0c10" stroke="#f5a623" stroke-width="2"/>
+ <path d="M-46 22 C-46 -34 -30 -48 0 -48 C30 -48 46 -34 46 22 Z" fill="#0a0c10" stroke="#f5a623" stroke-width="2"/>
+ <path d="M-46 8 L46 8 L46 22 L-46 22 Z" fill="#b30000"/>
+ <path d="M-20 -46 Q0 -34 20 -46" fill="none" stroke="#f5a623" stroke-width="1.5"/></g>
+<text x="450.0" y="290" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-weight="bold" font-size="120" fill="#b30000" filter="url(#g)" letter-spacing="18">DBLG</text>
+<text x="450.0" y="340" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="34" fill="#f5a623" letter-spacing="14">SHERLOCKERS</text>
+<text x="450.0" y="385" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#00e5ff" letter-spacing="6">VERITAS • DATA • SILENTIUM</text></svg>

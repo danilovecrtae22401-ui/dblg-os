@@ -1,0 +1,4 @@
+# Ferramentas essenciais (apt oficial Debian) — uso em VM/CTF/alvos autorizados
+nmap whois dnsutils dnsrecon libimage-exiftool-perl binwalk foremost steghide binutils
+tcpdump wireshark nikto dirb gobuster whatweb john hashcat sqlmap hydra
+curl wget jq iproute2 net-tools traceroute

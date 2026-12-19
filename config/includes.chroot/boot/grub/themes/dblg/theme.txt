@@ -1,0 +1,33 @@
+desktop-image: "background.png"
+desktop-color: "#0a0c10"
+title-text: ""
+terminal-font: "DejaVu Sans Mono Bold 16"
+message-font: "DejaVu Sans Mono Bold 16"
+message-color: "#f5a623"
++ boot_menu {
+  left = 30%
+  top = 52%
+  width = 40%
+  height = 36%
+  item_font = "DejaVu Sans Mono Bold 18"
+  item_color = "#00e5ff"
+  selected_item_font = "DejaVu Sans Mono Bold 18"
+  selected_item_color = "#0a0c10"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 34
+  item_padding = 8
+  item_spacing = 6
+}
++ progress_bar {
+  id = "__timeout__"
+  left = 30%
+  top = 92%
+  width = 40%
+  height = 14
+  fg_color = "#b30000"
+  bg_color = "#161d27"
+  border_color = "#00e5ff"
+  text = "@TIMEOUT_NOTIFICATION_SHORT@"
+  font = "DejaVu Sans Mono Bold 14"
+  text_color = "#f5a623"
+}

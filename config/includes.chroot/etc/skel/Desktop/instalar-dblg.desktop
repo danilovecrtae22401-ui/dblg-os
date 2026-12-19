@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar DBLG OS
+Comment=Abre o instalador Debian (via reinício no modo Install)
+Exec=/usr/local/bin/instalar-dblg
+Icon=system-software-install
+Terminal=false
+Categories=System;

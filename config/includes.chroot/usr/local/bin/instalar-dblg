@@ -1,0 +1,5 @@
+#!/bin/sh
+# A ISO usa o Debian Installer (modo live). Ele roda a partir do menu de boot.
+zenity --question --title="Instalar DBLG OS" --width=420 \
+ --text="O instalador Debian é iniciado pelo menu de boot.\n\nReiniciar agora e escolher \"Graphical Install\"?\n\n(Uso educacional/VM — VERITAS • DATA • SILENTIUM)" \
+ --ok-label="Reiniciar" --cancel-label="Cancelar" && systemctl reboot

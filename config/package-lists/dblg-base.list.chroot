@@ -1,0 +1,8 @@
+# Desktop XFCE enxuto
+xorg xfce4 xfce4-terminal thunar mousepad lightdm lightdm-gtk-greeter dbus-x11
+network-manager network-manager-gnome policykit-1-gnome pulseaudio pavucontrol
+firefox-esr zenity sudo nano less bash-completion fonts-dejavu-core
+plymouth plymouth-themes grub-common librsvg2-bin imagemagick
+git python3 python3-pip pipx ruby ruby-dev build-essential neofetch
+# Firmware (Wi-Fi/rede/som)
+firmware-linux firmware-iwlwifi firmware-realtek firmware-atheros firmware-misc-nonfree firmware-amd-graphics

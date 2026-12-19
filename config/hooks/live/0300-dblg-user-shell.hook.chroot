@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+# live-config cria o usuário 'dblg' (username= no boot) com sudo; aqui só ajustamos grupos padrão
+mkdir -p /etc/live/config.conf.d
+cat > /etc/live/config.conf.d/dblg.conf <<'EOT'
+LIVE_USERNAME="dblg"
+LIVE_USER_FULLNAME="DBLG Sherlockers"
+LIVE_HOSTNAME="dblg-sherlockers"
+LIVE_USER_DEFAULT_GROUPS="audio cdrom dip floppy video plugdev netdev sudo wireshark"
+EOT
+getent group wireshark >/dev/null || groupadd wireshark
+# .bashrc padrão (skel) + aliases + prompt [DBLG] + fastfetch/neofetch
+cat >> /etc/skel/.bashrc <<'EOT'
+
+# ---- DBLG OS / Sherlockers ----
+export PATH="$PATH:/usr/local/bin"
+PS1='\[\e[38;2;0;229;255m\][\[\e[38;2;179;0;0m\]DBLG\[\e[38;2;0;229;255m\]]\[\e[0m\] \[\e[38;2;245;166;35m\]\u@\h\[\e[0m\]:\[\e[38;2;0;229;255m\]\w\[\e[0m\]\$ '
+alias dblg='cd ~/dblg'
+alias dblg-menu='dblg-menu.sh'
+alias mentalista='dblg-menu.sh --modulo D'
+alias kitsune='dblg-menu.sh --modulo B'
+alias bravo='dblg-menu.sh --modulo L'
+alias vigia='dblg-menu.sh --modulo G'
+alias dblg-notas='nano ~/dblg/notas/'
+alias dblg-log='ls -lt ~/dblg/logs | head'
+if [ -t 1 ] && [ -z "$DBLG_BANNER" ]; then export DBLG_BANNER=1
+  if command -v fastfetch >/dev/null 2>&1; then fastfetch; elif command -v neofetch >/dev/null 2>&1; then neofetch; fi
+fi
+EOT
+# atalhos do desktop executáveis
+chmod +x /etc/skel/Desktop/*.desktop
+# fastfetch via apt, se existir no repositório (não é crítico)
+apt-get install -y fastfetch >/dev/null 2>&1 || true

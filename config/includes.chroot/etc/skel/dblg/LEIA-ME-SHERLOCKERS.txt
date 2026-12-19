@@ -1,0 +1,26 @@
+=====================================================================
+ DBLG OS — SHERLOCKERS EDITION
+ VERITAS • DATA • SILENTIUM        "A verdade é uma questão de dados."
+=====================================================================
+O CÓDIGO DBLG — os 4 agentes (perfis estilizados, sem rostos reais):
+  D — DANILO    O MENTALISTA / LÍDER      OSINT, lógica, código, análise
+  B — BELLA     A RECRUTA / KITSUNE       evidências, arte, forense de arquivos
+  L — LARGARTIXA O BRAVO / BRAÇO DIREITO  rede/laboratório passivo, observação
+  G — GUSSON    O VIGIA / BRAÇO ESQUERDO  web/lab, inteligência externa, suporte
+Símbolo: chapéu de detetive + boina tática.
+
+COMANDOS:  dblg-menu | mentalista | kitsune | bravo | vigia | dblg-notas | dblg-log
+
+ÉTICA E LEI (OBRIGATÓRIO):
+  * Use APENAS em laboratório próprio, VM, CTF ou alvos com autorização por escrito.
+  * É PROIBIDO invadir redes da escola, de terceiros ou qualquer sistema sem permissão.
+  * Lei 12.737/2012 (Lei Carolina Dieckmann): invasão de dispositivo informático é crime.
+  * LGPD (Lei 13.709/2018): não colete nem exponha dados pessoais de terceiros.
+  * Este projeto não contém dados reais de pessoas, escolas, endereços ou fotos.
+
+SOBRE A ISO:
+  Remasterização educacional baseada em Debian 12 (Bookworm), feita com live-build.
+  NÃO tem vínculo oficial com Kali Linux, Ubuntu, Debian ou qualquer outro projeto.
+  Ferramentas extras (theHarvester, recon-ng, wpscan, Sherlock, Metasploit):
+     sudo /opt/dblg/install_tools_extra.sh   (requer internet)
+=====================================================================

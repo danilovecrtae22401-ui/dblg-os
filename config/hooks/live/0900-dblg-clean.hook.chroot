@@ -1,0 +1,5 @@
+#!/bin/sh
+# Limpeza para reduzir a ISO
+apt-get clean
+rm -rf /var/lib/apt/lists/* /var/cache/apt/*.bin /tmp/* /var/tmp/* /usr/share/doc/* /usr/share/man/* /usr/share/info/* 2>/dev/null || true
+rm -rf /usr/share/locale/[a-df-oq-z]* 2>/dev/null || true   # mantém en*, pt*

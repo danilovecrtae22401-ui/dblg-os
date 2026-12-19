@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=DBLG
+Description=DBLG OS - Sherlockers scanline/radar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/dblg
+ScriptFile=/usr/share/plymouth/themes/dblg/dblg.script

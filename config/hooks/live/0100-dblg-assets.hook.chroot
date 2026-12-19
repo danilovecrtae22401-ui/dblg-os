@@ -1,0 +1,27 @@
+#!/bin/sh
+# Converte SVG -> PNG e instala os assets (wallpapers, GRUB, Plymouth)
+set -e
+S=/usr/share/dblg
+conv() { rsvg-convert -w "$3" -h "$4" "$1" -o "$2" 2>/dev/null || convert -background none -resize "${3}x${4}!" "$1" "$2"; }
+mkdir -p /usr/share/backgrounds/dblg
+conv $S/wallpaper-main.svg  /usr/share/backgrounds/dblg/wallpaper-main.png 1920 1080
+conv $S/wallpaper-osint.svg /usr/share/backgrounds/dblg/wallpaper-osint.png 1920 1080
+for l in D B L G; do conv $S/agente-$l.svg $S/agente-$l.png 520 660; done
+conv $S/logo-dblg.svg $S/logo-dblg.png 900 420
+# GRUB
+G=/boot/grub/themes/dblg
+conv $S/grub-bg.svg $G/background.png 1920 1080
+convert -size 8x8 xc:'#b30000' $G/select_c.png
+for p in n s e w ne nw se sw; do cp $G/select_c.png $G/select_$p.png; done
+F=$(ls /usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf 2>/dev/null || true)
+[ -n "$F" ] && for sz in 14 16 18; do grub-mkfont -s $sz -o $G/dejavu_bold_$sz.pf2 "$F" || true; done
+# Plymouth
+P=/usr/share/plymouth/themes/dblg
+conv $S/logo-dblg.svg $P/logo.png 900 420
+conv $S/scanline.svg  $P/scan.png 1920 6
+convert -size 160x160 xc:none -fill none -stroke '#00e5ff' -strokewidth 2 -draw 'circle 80,80 80,10' -draw 'circle 80,80 80,40' \
+        -stroke '#b30000' -draw 'line 80,80 80,10' $P/radar.png
+# wallpapers para a pasta do usuário
+cp /usr/share/backgrounds/dblg/*.png /etc/skel/dblg/wallpapers/
+# ícone de apps
+mkdir -p /usr/share/pixmaps && cp $S/logo-dblg.png /usr/share/pixmaps/dblg.png

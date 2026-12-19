@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+# os-release (PRETTY_NAME/ID/ID_LIKE) — base-files usa symlink, então escrevemos no destino real
+cp /usr/share/dblg/os-release /usr/lib/os-release
+ln -sf ../usr/lib/os-release /etc/os-release
+echo "dblg-sherlockers" > /etc/hostname
+grep -q dblg-sherlockers /etc/hosts || echo "127.0.1.1 dblg-sherlockers" >> /etc/hosts
+# Plymouth como tema padrão
+plymouth-set-default-theme dblg || true
+# GRUB para o sistema instalado: herda /etc/default/grub.d/dblg.cfg (Debian 12 lê grub.d).
+# Garante update-grub/update-initramfs coerentes no sistema instalado:
+cat > /usr/share/dblg/post-install-grub.sh <<'EOT'
+#!/bin/sh
+# Rode no sistema instalado se o tema não aparecer: sudo /usr/share/dblg/post-install-grub.sh
+set -e
+grep -q '^GRUB_THEME=' /etc/default/grub && sed -i 's|^GRUB_THEME=.*|GRUB_THEME="/boot/grub/themes/dblg/theme.txt"|' /etc/default/grub || echo 'GRUB_THEME="/boot/grub/themes/dblg/theme.txt"' >> /etc/default/grub
+sed -i 's|^GRUB_TIMEOUT=.*|GRUB_TIMEOUT=5|; s|^#\?GRUB_GFXMODE=.*|GRUB_GFXMODE=1920x1080|; s|^GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"|' /etc/default/grub
+grep -q '^GRUB_GFXMODE' /etc/default/grub || echo 'GRUB_GFXMODE=1920x1080' >> /etc/default/grub
+update-grub; update-initramfs -u
+EOT
+chmod +x /usr/share/dblg/post-install-grub.sh
+update-initramfs -u || true
+# Wireshark: captura apenas para grupo wireshark
+chmod 750 /usr/bin/dumpcap 2>/dev/null || true

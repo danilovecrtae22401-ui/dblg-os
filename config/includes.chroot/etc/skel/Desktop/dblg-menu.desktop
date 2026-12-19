@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DBLG Menu Tático
+Comment=Sherlockers — D/B/L/G
+Exec=xfce4-terminal --title="DBLG" -e dblg-menu.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;
