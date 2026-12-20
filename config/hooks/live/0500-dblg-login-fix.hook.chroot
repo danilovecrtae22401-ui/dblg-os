@@ -1,0 +1,15 @@
+#!/bin/sh
+# Corrige login do modo live: o live-config cria o usuário e decide o autologin
+set -e
+cat > /etc/lightdm/lightdm.conf.d/50-dblg.conf <<'EOT'
+[Seat:*]
+user-session=xfce
+EOT
+mkdir -p /etc/live/config.conf.d
+cat > /etc/live/config.conf.d/dblg.conf <<'EOT'
+LIVE_USERNAME="dblg"
+LIVE_USER_FULLNAME="DBLG Sherlockers"
+LIVE_HOSTNAME="dblg-sherlockers"
+LIVE_USER_DEFAULT_GROUPS="audio cdrom dip floppy video plugdev netdev scanner bluetooth fuse lp lpadmin sudo wireshark"
+EOT
+getent group wireshark >/dev/null || groupadd wireshark
