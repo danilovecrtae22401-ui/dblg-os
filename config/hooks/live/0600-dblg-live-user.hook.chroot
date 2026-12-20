@@ -1,0 +1,45 @@
+#!/bin/sh
+# Garante usuário dblg / senha live + autologin SOMENTE no modo live (boot=live)
+set -e
+mkdir -p /usr/local/sbin
+cat > /usr/local/sbin/dblg-ensure-user <<'EOT'
+#!/bin/sh
+U=dblg
+if ! getent passwd "$U" >/dev/null 2>&1; then
+  useradd -m -s /bin/bash -c "DBLG Sherlockers" "$U"
+fi
+for g in audio cdrom dip floppy video plugdev netdev scanner bluetooth fuse lp lpadmin sudo wireshark; do
+  getent group "$g" >/dev/null 2>&1 && usermod -aG "$g" "$U" || true
+done
+echo "$U:live" | chpasswd
+[ -d "/home/$U" ] && chown -R "$U:$U" "/home/$U" || true
+mkdir -p /etc/sudoers.d
+echo "$U ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/dblg-live
+chmod 440 /etc/sudoers.d/dblg-live
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/60-dblg-live-autologin.conf <<EOA
+[Seat:*]
+autologin-user=dblg
+autologin-user-timeout=0
+user-session=xfce
+EOA
+EOT
+chmod +x /usr/local/sbin/dblg-ensure-user
+
+cat > /etc/systemd/system/dblg-ensure-user.service <<'EOT'
+[Unit]
+Description=DBLG live user (dblg/live) e autologin
+ConditionKernelCommandLine=boot=live
+After=live-config.service
+Before=display-manager.service lightdm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/dblg-ensure-user
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+EOT
+mkdir -p /etc/systemd/system/multi-user.target.wants
+ln -sf /etc/systemd/system/dblg-ensure-user.service /etc/systemd/system/multi-user.target.wants/dblg-ensure-user.service
