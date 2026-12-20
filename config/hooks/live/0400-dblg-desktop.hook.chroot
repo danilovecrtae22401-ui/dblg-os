@@ -1,0 +1,152 @@
+#!/bin/sh
+# Visual do desktop DBLG: tema escuro, ícones, terminal, widget conky, painel e wallpaper
+set -e
+
+# ---------- Conky (widget na área de trabalho) ----------
+cat > /usr/share/dblg/conky.conf <<'EOT'
+conky.config = {
+  alignment = 'top_right', gap_x = 40, gap_y = 60,
+  minimum_width = 340, maximum_width = 340,
+  own_window = true, own_window_type = 'desktop',
+  own_window_transparent = true,
+  own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+  double_buffer = true, use_xft = true,
+  font = 'DejaVu Sans Mono:size=10', update_interval = 2,
+  default_color = '#00e5ff', color1 = '#b30000', color2 = '#f5a623',
+  draw_shades = false, draw_outline = false, draw_borders = false,
+};
+conky.text = [[
+${color1}${font DejaVu Sans Mono:bold:size=24}DBLG${font}  ${color2}SHERLOCKERS
+${color}VERITAS • DATA • SILENTIUM
+${color1}${hr 2}
+${color2}D${color} Mentalista   ${color2}B${color} Kitsune
+${color2}L${color} Bravo        ${color2}G${color} Vigia
+${color1}${hr 2}
+${color2}Host   ${color}$nodename
+${color2}Kernel ${color}$kernel
+${color2}Uptime ${color}$uptime_short
+${color2}CPU    ${color}${cpu}% ${cpubar 6}
+${color2}RAM    ${color}$mem / $memmax ${membar 6}
+${color2}Disco  ${color}${fs_used /} / ${fs_size /}
+${color2}IP     ${color}${addr ens33}${addr eth0}${addr enp0s3}
+${color1}${hr 2}
+${color1}Uso só em VM / CTF / alvos autorizados
+${color}Digite: ${color2}dblg-menu
+]]
+EOT
+
+# ---------- script de configuração por login ----------
+cat > /usr/local/bin/dblg-desktop-setup <<'EOT'
+#!/bin/sh
+WP=/usr/share/backgrounds/dblg/wallpaper-main.png
+FLAG="$HOME/.config/dblg-desktop-done"
+sleep 2
+# wallpaper em todos os monitores (nomes variam: Virtual1, Virtual-1, HDMI-1...)
+for m in $(xrandr 2>/dev/null | awk '/ connected/{print $1}') 0 1; do
+  for ws in 0 1 2 3; do
+    P="/backdrop/screen0/monitor$m/workspace$ws"
+    xfconf-query -c xfce4-desktop -p "$P/last-image" -n -t string -s "$WP" 2>/dev/null
+    xfconf-query -c xfce4-desktop -p "$P/image-style" -n -t int -s 5 2>/dev/null
+  done
+done
+if [ ! -f "$FLAG" ]; then
+  # painel escuro e translúcido
+  for n in 1 2; do
+    xfconf-query -c xfce4-panel -p /panels/panel-$n/background-style -n -t int -s 1 2>/dev/null
+    xfconf-query -c xfce4-panel -p /panels/panel-$n/background-rgba -n -a \
+      -t double -s 0.039 -t double -s 0.047 -t double -s 0.063 -t double -s 0.92 2>/dev/null
+  done
+  xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "Arc-Dark" 2>/dev/null
+  xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "Papirus-Dark" 2>/dev/null
+  xfconf-query -c xfwm4 -p /general/theme -n -t string -s "Arc-Dark" 2>/dev/null
+  mkdir -p "$HOME/.config" && touch "$FLAG"
+  xfce4-panel -r >/dev/null 2>&1 &
+fi
+EOT
+chmod +x /usr/local/bin/dblg-desktop-setup
+
+# ---------- autostart (setup + conky) ----------
+mkdir -p /etc/xdg/autostart
+cat > /etc/xdg/autostart/dblg-desktop-setup.desktop <<'EOT'
+[Desktop Entry]
+Type=Application
+Name=DBLG Desktop Setup
+Exec=/usr/local/bin/dblg-desktop-setup
+OnlyShowIn=XFCE;
+EOT
+cat > /etc/xdg/autostart/dblg-conky.desktop <<'EOT'
+[Desktop Entry]
+Type=Application
+Name=DBLG Conky
+Exec=sh -c "sleep 6 && conky -c /usr/share/dblg/conky.conf"
+OnlyShowIn=XFCE;
+EOT
+
+# ---------- tema GTK/ícones/janelas padrão (skel) ----------
+X=/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+mkdir -p $X
+cat > $X/xsettings.xml <<'EOT'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Arc-Dark"/>
+    <property name="IconThemeName" type="string" value="Papirus-Dark"/>
+  </property>
+  <property name="Gtk" type="empty">
+    <property name="FontName" type="string" value="DejaVu Sans 10"/>
+  </property>
+</channel>
+EOT
+cat > $X/xfwm4.xml <<'EOT'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="theme" type="string" value="Arc-Dark"/>
+    <property name="use_compositing" type="bool" value="true"/>
+  </property>
+</channel>
+EOT
+
+# ---------- terminal DBLG ----------
+mkdir -p /etc/skel/.config/xfce4/terminal
+cat > /etc/skel/.config/xfce4/terminal/terminalrc <<'EOT'
+[Configuration]
+FontName=DejaVu Sans Mono 11
+MiscMenubarDefault=FALSE
+ScrollingBar=TERMINAL_SCROLLBAR_NONE
+ColorForeground=#00e5ff
+ColorBackground=#0a0c10
+ColorCursor=#b30000
+ColorPalette=#0a0c10;#b30000;#00c853;#f5a623;#2979ff;#aa00ff;#00e5ff;#cfd8dc;#37474f;#ff1744;#69f0ae;#ffd740;#448aff;#e040fb;#18ffff;#ffffff
+BackgroundMode=TERMINAL_BACKGROUND_TRANSPARENT
+BackgroundDarkness=0.92
+MiscDefaultGeometry=110x30
+EOT
+
+# ---------- atalhos extras no desktop ----------
+mkdir -p /etc/skel/Desktop
+cat > /etc/skel/Desktop/terminal-dblg.desktop <<'EOT'
+[Desktop Entry]
+Type=Application
+Name=Terminal DBLG
+Exec=xfce4-terminal
+Icon=utilities-terminal
+Terminal=false
+EOT
+cat > /etc/skel/Desktop/leia-me-sherlockers.desktop <<'EOT'
+[Desktop Entry]
+Type=Application
+Name=LEIA-ME Sherlockers
+Exec=sh -c 'mousepad "$HOME/dblg/LEIA-ME-SHERLOCKERS.txt"'
+Icon=text-x-generic
+Terminal=false
+EOT
+cat > /etc/skel/Desktop/pasta-dblg.desktop <<'EOT'
+[Desktop Entry]
+Type=Application
+Name=Pasta DBLG
+Exec=thunar %h/dblg
+Icon=folder
+Terminal=false
+EOT
+chmod +x /etc/skel/Desktop/*.desktop
