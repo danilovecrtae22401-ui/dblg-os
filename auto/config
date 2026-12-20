@@ -5,7 +5,7 @@ lb config noauto \
   --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer live --debian-installer-gui true \
   --apt-recommends false --security true --updates true \
-  --bootappend-live "boot=live components quiet splash hostname=dblg-sherlockers username=dblg" \
+  --bootappend-live "boot=live components quiet splash live-config.hostname=dblg-sherlockers live-config.username=dblg hostname=dblg-sherlockers username=dblg" \
   --iso-application "DBLG OS - Sherlockers Edition" \
   --iso-publisher "DBLG Sherlockers; remasterizacao educacional baseada em Debian" \
   --iso-volume "DBLG_OS" --image-name "dblg-os-sherlockers" \
